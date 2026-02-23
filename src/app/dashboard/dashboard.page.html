@@ -1,0 +1,101 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{'DASHBOARD.DASH'| translate}}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dashboardMenu($event)">
+        <ion-icon class="fs-20" slot="icon-only" name="ellipsis-vertical"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="tertiary">
+  <ion-row class="p-20 mb-3" style="background: #132c33;" *ngIf="userDetail">
+    <ion-col size="3" class="d-flex align-items-center justify-content-center">
+      <ion-avatar class="dashboard-avatar logo-light">
+        <img [src]="userDetail.Images" class="object-fit-cover">
+      </ion-avatar>
+    </ion-col>
+    <ion-col size="9" class="w-100">
+      <ion-card class="m-0 ml-2">
+        <ion-card-content class="p-15">
+          <table class="table table-sm table-borderless font-weight-bold mb-0 fs-14">
+            <tr>
+              <th width="50%">{{
+                (
+                (userDetail.Supervisor === 2 || userDetail.Loading_Supervisor === 2) ? 'DASHBOARD.USER_NAME' :
+                userDetail.Picker === 2 ? 'DASHBOARD.PICKER_NAME' :
+                userDetail.Security === 2 ? 'DASHBOARD.SECURITY_NAME' : ''
+                ) | translate
+                }}
+              </th>
+              <td>
+                <div class="d-flex align-items-center">
+                  <ion-text>:</ion-text>
+                  <ion-text class="ml-3 text-black fw-600">{{userDetail.Supervisor_Name}}</ion-text>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th width="50%">{{ ((userDetail.Supervisor === 2 || userDetail.Loading_Supervisor === 2) ?
+                'DASHBOARD.USER_CODE' : userDetail.Picker == 2 ?
+                'DASHBOARD.PICKER_CODE' : userDetail.Security == 2 ? 'DASHBOARD.SECURITY_CODE':'' )| translate}}</th>
+              <td>
+                <div class="d-flex">
+                  <ion-text>:</ion-text>
+                  <ion-text class="ml-3 text-black fw-600">{{userDetail.Supervisor_Id}}</ion-text>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+  <h5 class="text-center fs-20 mb-0" *ngIf="userDetail && userDetail.Loading_Supervisor == 2">Loading</h5>
+  <ion-row class="p-10"
+    *ngIf="userDetail && (userDetail.Loading_Supervisor === 2 || userDetail.Picker === 2 || userDetail.Security === 2)">
+    <ion-col size="12">
+      <ion-card class="m-0" (click)="changeDashboardPickup()">
+        <ion-card-content class="ion-text-center">
+          <img src="assets/icons/verification.png" width="70px" class="ion-margin-bottom">
+          <ion-text>
+            <h2><b class="fs-18">
+                {{(userDetail.Loading_Supervisor == 2 ? 'DASHBOARD.PICKING_VERIFICATION' : userDetail.Picker == 2 ?
+                'DASHBOARD.TO_PICK' : userDetail.Security == 2 ? 'DASHBOARD.LOADING_VERIFICATION' : '') |
+                translate}}</b></h2>
+          </ion-text>
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+  <ng-container *ngIf="userDetail && userDetail.Supervisor == 2">
+    <h5 class="text-center fs-20 mb-0">Unloading</h5>
+    <ion-row class="p-10">
+      <ion-col size="12">
+        <ion-card class="m-0" (click)="changeDashboardLoad('stage_truck')">
+          <ion-card-content class="ion-text-center">
+            <img src="assets/icons/container.png" width="70px" class="ion-margin-bottom">
+            <ion-text>
+              <h2><b class="fw-900 fs-18">
+                  {{'DASHBOARD.LOAD_STAGE_TRUCK'|translate}}</b></h2>
+            </ion-text>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="12">
+        <ion-card class="m-0" (click)="changeDashboardLoad('truck')">
+          <ion-card-content class="ion-text-center">
+            <img src="assets/icons/count.png" width="70px" class="h-85">
+            <div>
+              <ion-text>
+                <b class="fw-900 fs-18">
+                  {{'DASHBOARD.LOAD_VEHICLE'|translate}}</b>
+              </ion-text>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ng-container>
+</ion-content>

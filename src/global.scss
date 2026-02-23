@@ -1,0 +1,100 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #212529;
+  background-color: #fff;
+}
+
+
+@import "~@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "~@ionic/angular/css/normalize.css";
+@import "~@ionic/angular/css/structure.css";
+@import "~@ionic/angular/css/typography.css";
+@import '~@ionic/angular/css/display.css';
+
+/* Optional CSS utils that can be commented out */
+@import "~@ionic/angular/css/padding.css";
+@import "~@ionic/angular/css/float-elements.css";
+@import "~@ionic/angular/css/text-alignment.css";
+@import "~@ionic/angular/css/text-transformation.css";
+@import "~@ionic/angular/css/flex-utils.css";
+
+@import "~bootstrap/dist/css/bootstrap.css";
+
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+  -webkit-appearance: none !important;
+}
+
+@import "./theme/app.scss";
+@import "./theme/common.scss";
+
+.gm-bundled-control-on-bottom {
+  top: 90px !important;
+}
+
+
+.table {
+  th {
+    padding: 2px 0;
+  }
+  td {
+    padding: 2px 0;
+  }
+}
+
+.qty-input {
+  text-align: start;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  height: 30px;
+}
+
+.w-100{
+  width: 100% !important;
+}
+
+.stage-modal {
+  --width: 80%;
+  --height: 100%;
+  --max-width: 300px;
+  --max-height: 300px;
+  --border-radius: 20px;
+}
+
+
+.ng-select.ng-select-single .ng-select-container {
+  height: 36px !important;
+  width: 215px !important;
+}
+
+.ng-select1{
+  .ng-select.ng-select-single .ng-select-container {
+      height: 24px !important;
+      width: 177px !important;
+      border: 1px solid black;
+  }
+}
+

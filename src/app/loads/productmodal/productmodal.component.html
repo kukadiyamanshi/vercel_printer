@@ -1,0 +1,198 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <div class="d-flex ion-align-items-center" (click)="goBack()">
+        <ion-icon class="fs-22" name="chevron-back-outline"></ion-icon>
+        <span class="fs-18">{{ 'COMMON.BACK' | translate}}</span>
+      </div>
+    </ion-buttons>
+    <ion-title>{{'LOADS.PRODUCT_DETAIL'| translate}}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card *ngIf="type !== 'truck'" class="card-overflow">
+    <ion-card-content class="p-10">
+      <table class="table table-borderless font-weight-bold mt-5 fs-14 fw-600 mb-2">
+        <tr>
+          <th width="130px">
+            <ion-text class="mt-5 d-flex ion-justify-content-center">{{ 'LOADS.STAGING_LOCATION' | translate}}
+            </ion-text>
+          </th>
+          <td>
+            <div class="d-flex">
+              <div class="mt-5">:</div>
+              <div class=" ml-2">
+                <ng-select [(ngModel)]="stageLocation" placeholder="Select location" [clearable]="true"
+                  (change)="errorMessage = false">
+                  <ng-option *ngFor="let item of stageList" [value]="item.Stage_Location">{{
+                    item.Stage_Location }}</ng-option>
+                </ng-select>
+                <div *ngIf="errorMessage && !stageLocation" class="error-msg">
+                  {{ 'LOADS.STAGING_VALIDATION' | translate }}
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </ion-card-content>
+  </ion-card>
+  <ion-card class="mt-15 pickups" *ngIf="tripList">
+    <ion-card-header color="primary" class="p-10">
+      <table class="table table-borderless font-weight-bold mt-5 fs-14 fw-600">
+        <tr>
+          <th width="130px">
+            <ion-text class="text-white">{{ 'LOADS.SITE' | translate}}
+            </ion-text>
+          </th>
+          <td>
+            <div class="d-flex">
+              <div class="text-white">:</div>
+              <div class=" ml-2 text-white">{{tripList.Site}} - {{tripList.Site_Description}}</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th width="130px">
+            <ion-text color="primary" class="text-white">{{ 'LOADS.LVS_NUMBER' | translate}} </ion-text>
+          </th>
+          <td>
+            <div class="d-flex">
+              <div class="text-white">:</div>
+              <div class="ml-2 text-white">{{tripList.LVS_No}}</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th width="130px">
+            <ion-text class="text-white">{{ 'LOADS.ROUTE_NUMBER' | translate}} </ion-text>
+          </th>
+          <td>
+            <div class="d-flex">
+              <div class="text-white">:</div>
+              <div class="ml-2 text-white">{{tripList.Route_Number}}</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th width="130px">
+            <ion-text class="text-white">{{ 'LOADS.ROUTE_DATE' |translate }} </ion-text>
+          </th>
+          <td>
+            <div class="d-flex">
+              <div class="text-white">:</div>
+              <div class="ml-2 text-white">{{utilService.formatDate(tripList.Date)}} </div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th width="130px">
+            <ion-text class="text-white">{{ 'DASHBOARD.VEHICLE' | translate}} </ion-text>
+          </th>
+          <td>
+            <div class="d-flex">
+              <div class="text-white">:</div>
+              <div class="ml-2 text-white">{{tripList.Vehicle}} - {{tripList.Vec_DESC}}</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th width="130px">
+            <ion-text class="text-white">{{ 'LOADS.DRIVER' |translate}} </ion-text>
+          </th>
+          <td>
+            <div class="d-flex">
+              <div class="text-white">:</div>
+              <div class="ml-2 text-white">{{tripList.Driver_ID}} - {{tripList.Driver_Name}}</div>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="type === 'truck'">
+          <th width="130px" class="justify-content-start">
+            <ion-text class="text-white">{{ 'LOADS.STAGING_AERA' |translate}} </ion-text>
+          </th>
+          <td>
+            <div class="d-flex">
+              <div class="text-white">:</div>
+              <div class="ml-2 text-white">{{tripList.Stage_Location}}</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th width="130px" class="justify-content-start">
+            <ion-text class="text-white">{{ 'LOADS.STATUS' |translate}} </ion-text>
+          </th>
+          <td>
+            <div class="d-flex">
+              <div class="text-white">:</div>
+              <div class="ml-2 text-white">
+                <ion-text>
+                  {{tripList.Status}}
+                </ion-text>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </ion-card-header>
+    <ion-card-content>
+      <h1 class="fs-16 fw-600 ion-justify-content-center d-flex my-15" *ngIf="productList && productList.length == 0">
+        {{'COMMON.NO_DATA_FOUND'|translate}}
+      </h1>
+      <table class="product-detail table table-borderless font-weight-bold mt-15 fs-14 fw-600"
+        *ngIf="productList && productList.length > 0">
+        <thead>
+          <tr>
+            <th>{{'LOADS.PRODUCT_CODE'|translate}}</th>
+            <th>{{'LOADS.DESCRIPTION'|translate}}</th>
+            <th>{{'LOADS.LOT_NUMBER'|translate}}</th>
+            <!-- <th *ngIf="type !== 'truck'">{{'LOADS.QUANTITY'|translate}}</th> -->
+            <!-- <th *ngIf="type !== 'truck'">{{'LOADS.UNITS'|translate}}</th> -->
+            <th>{{'LOADS.EXPIRATION_DATE'|translate}}</th>
+            <th *ngIf="type === 'truck'">{{'LOADS.COUNT_QUANTITY'|translate}}</th>
+            <th *ngIf="type === 'truck'">{{'LOADS.UNITS'|translate}}</th>
+          </tr>
+        </thead>
+        <tbody *ngFor="let item of productList">
+          <tr>
+            <td>{{item.product}}</td>
+            <td>{{item.Prod_Desc}}</td>
+            <td>{{item.LOT}}</td>
+            <!-- <td *ngIf="type !== 'truck'">{{item.Quantity}}</td> -->
+            <!-- <td *ngIf="type !== 'truck'">{{item.Unit ? item.Unit : item.Units}}</td> -->
+            <td>{{item.Exp_date}}</td>
+            <td *ngIf="type === 'truck'">
+              <ion-input type="number" class="qty-input d-flex ion-text-center" min="0" [(ngModel)]="item.Count_qty"
+                (keyup)="checkNegative($event,item)" [disabled]="tripList.Status == 'Loads In Completed'"></ion-input>
+            </td>
+            <td *ngIf="type === 'truck'">{{item.Units}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+<ion-footer *ngIf="type !== 'truck'">
+  <ion-toolbar>
+    <ion-button expand="block" (click)="moveToStage()">{{'LOADS.MOVE_TO_STAGE_LOCATION'|translate}}</ion-button>
+  </ion-toolbar>
+</ion-footer>
+<ion-footer *ngIf="type === 'truck' && tripList && tripList.Status !== 'Loads In Completed'">
+  <ion-toolbar>
+    <ion-row>
+      <ion-col size="4">
+        <ion-button expand="block" (click)="onConfirm('save')">{{'COMMON.SAVE'|translate}}</ion-button>
+      </ion-col>
+      <ion-col size="4">
+        <ion-button expand="block" (click)="onConfirm('confirm')">{{'COMMON.CONFIRM'|translate}}</ion-button>
+      </ion-col>
+      <ion-col size="4">
+        <ion-button expand="block" (click)="saveReport()"
+          [disabled]="tripList.Status !== 'Counts In Process' && tripList.Status !== 'Loads in completed'">
+          {{ 'COMMON.LOADS_IN_REPORT' | translate }}
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-toolbar>
+</ion-footer>

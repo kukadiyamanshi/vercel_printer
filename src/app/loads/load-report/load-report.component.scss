@@ -1,0 +1,67 @@
+.invoice-container {
+  font-family: 'Arial', sans-serif;
+  color: #000;
+  font-size: 11px;
+
+  .paper {
+    background: #fff;
+    max-width: 800px;
+    margin: 10px auto;
+    padding: 15px;
+    border: 1px solid #000;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse; 
+    margin-bottom: 8px;
+  }
+
+  /* Aa CSS thi darek box ni border dark ane clear dekhase */
+  th, td {
+    border: 1px solid #000 !important;
+    padding: 6px 4px;
+    word-break: break-word;
+  }
+  .info-table td {
+    width: 50%;
+    font-size: 11px;
+  }
+
+  .product-grid {
+    thead th {
+      background: #f2f2f2;
+      text-align: center;
+      font-weight: bold;
+    }
+  }
+
+  .summary-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    .summary-table {
+      width: auto;
+      td { min-width: 40px; }
+    }
+  }
+
+  .signature-section {
+    margin-top: 30px;
+    .row {
+      display: flex;
+      justify-content: space-between;
+      .col { width: 48%; }
+    }
+    .margin-top-large { margin-top: 40px; }
+  }
+
+  .no-border { border: none !important; }
+  .center { text-align: center; }
+  .right { text-align: right; }
+  .bold { font-weight: bold; }
+}
+
+@media print {
+  ion-header, ion-footer { display: none !important; }
+  .invoice-container .paper { border: none; margin: 0; padding: 0; }
+}

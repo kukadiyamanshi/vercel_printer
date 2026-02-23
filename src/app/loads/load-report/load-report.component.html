@@ -1,0 +1,104 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button (click)="goBack()"></ion-back-button>
+    </ion-buttons>
+    <ion-title> {{ 'COMMON.LOADS_IN_REPORT' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="invoice-container">
+    <div class="paper">
+      
+      <div class="text-center margin-bottom">
+        <img src="assets/icons/delivery.png" alt="logo">
+      </div>
+      <div class="fs-24 ion-text-center font-weight-bold my-2">Delivery Preview</div>
+
+      <table class="info-table">
+        <tr>
+          <td><strong>Site:</strong> 1200 - Caribbean Bottlers T & T Ltd. South</td>
+          <td><strong>Status:</strong> Loads In Completed</td>
+        </tr>
+        <tr>
+          <td><strong>Route Number:</strong> VRS-0000838</td>
+          <td><strong>Vehicle:</strong> TAX967</td>
+        </tr>
+        <tr>
+          <td><strong>LVS Number:</strong> LVS-1200-251121-034</td>
+          <td><strong>Driver:</strong> DS023 - SHAZAM HANIFF Driver 1</td>
+        </tr>
+        <tr>
+          <td><strong>Trip Date:</strong> 11/21/25</td>
+          <td><strong>Carrier:</strong> SHAZAMHANIFF</td>
+        </tr>
+      </table>
+
+      <table class="product-grid">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Description</th>
+            <th>Lot Number</th>
+            <th>Exp. Date</th>
+            <th>End Qty</th>
+            <th>Count Qty</th>
+            <th>Variance</th>
+            <th>Units</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>410014</td>
+            <td>273ML CAN COKE ORIGINAL 24PK</td>
+            <td>251116153</td>
+            <td>5/14/26</td>
+            <td class="center">1</td>
+            <td class="center">0</td>
+            <td class="center">1</td>
+            <td class="center">CS</td>
+          </tr>
+          <tr>
+            <td>410032</td>
+            <td>275ML OWB CHIL BOB 24PK</td>
+            <td>251116153</td>
+            <td>5/14/26</td>
+            <td class="center">2</td>
+            <td class="center">1</td>
+            <td class="center">1</td>
+            <td class="center">CS</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="summary-wrapper">
+        <table class="summary-table">
+          <tr>
+            <td class="no-border right bold">Total:</td>
+            <td class="center" style="width: 50px;">3</td>
+            <td class="center" style="width: 50px;">1</td>
+            <td class="center" style="width: 50px;">2</td>
+            <td class="no-border" style="width: 100px;"></td>
+          </tr>
+        </table>
+      </div>
+      
+      <div class="signature-section">
+        <div class="row">
+          <div class="col"><strong>Checker:</strong> RSMUN - Supervisor</div>
+          <div class="col"><strong>Driver:</strong> SHAZAM HANIFF</div>
+        </div>
+        <div class="row margin-top-large">
+          <div class="col">Signature: ______________________</div>
+          <div class="col">Signature: ______________________</div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border ion-padding ion-justify-content-center d-flex">
+  <ion-button color="primary" (click)="onPrint()">PRINT</ion-button>
+</ion-footer>

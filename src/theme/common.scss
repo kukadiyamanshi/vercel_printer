@@ -1,0 +1,531 @@
+.w-100 {
+  width: 100%;
+}
+.w-100px {
+  width: 100px;
+}
+.h-35{
+  height: 35px !important;
+}
+.h-85{
+  height: 85px !important;
+}
+
+.w-50 {
+  width: 50%;
+}
+
+.w-80px {
+  width: 60px;
+}
+
+.br-8 {
+  border-radius: 8px !important;
+}
+
+.ls-1 {
+  letter-spacing: 1px !important;
+}
+
+.ls-2 {
+  letter-spacing: 2px !important;
+}
+
+.fs-12 {
+  font-size: 12px !important;
+}
+
+
+.fs-14 {
+  font-size: 14px !important;
+}
+
+.fs-16 {
+  font-size: 16px !important;
+}
+
+.fs-18 {
+  font-size: 18px !important;
+}
+
+.fs-20 {
+  font-size: 20px !important;
+}
+
+.fs-22 {
+  font-size: 22px !important;
+}
+
+.fs-24 {
+  font-size: 24px !important;
+}
+.fs-26 {
+  font-size: 26px !important;
+}
+.fs-30 {
+  font-size: 30px;
+}
+
+.fs-35 {
+  font-size: 35px;
+}
+
+.fw-400 {
+  font-weight: 400 !important;
+}
+
+.fw-500 {
+  font-weight: 500 !important;
+}
+
+.fw-600 {
+  font-weight: 600 !important;
+}
+
+.fw-800 {
+  font-weight: 800 !important;
+}
+
+.p-0 {
+  padding: 0px;
+}
+
+.p-2 {
+  padding: 2px !important;
+}
+
+.p-5 {
+  padding: 5px !important;
+}
+
+.p-8 {
+  padding: 8px !important;
+}
+
+.p-10 {
+  padding: 10px !important;
+}
+.p-15 {
+  padding: 15px !important;
+}
+
+.p-20 {
+  padding: 20px !important;
+}
+
+.pt-0 {
+  padding-top: 0px;
+}
+
+.pt-4 {
+  padding-top: 4px !important;
+}
+
+.pt-5 {
+  padding-top: 5px;
+}
+
+.pt-10 {
+  padding-top: 10px;
+}
+
+.pt-20 {
+  padding-top: 20px;
+}
+
+.pt-50 {
+  padding-top: 50px !important;
+}
+
+.pb-5 {
+  padding-bottom: 5px;
+}
+
+.pb-10 {
+  padding-bottom: 10px;
+}
+
+.pb-0 {
+  padding-bottom: 0px;
+}
+
+.pt-8 {
+  padding-top: 8px;
+}
+
+.px-8 {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.px-10 {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.px-30 {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.py-8 {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.py-20{
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.pr-5 {
+  padding-right: 5px !important;
+}
+
+.pl-5 {
+  padding-left: 5px;
+}
+
+.pl-10 {
+  padding-left: 10px;
+}
+
+.pl-15 {
+  padding-left: 15px;
+}
+
+.pl-0 {
+  padding-left: 0px !important;
+}
+
+.m-5 {
+  margin: 5px !important;
+}
+
+.mt-200 {
+  margin-top: 200px;
+}
+
+.my-8 {
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+.my-15 {
+  margin-top: 15px !important;
+  margin-bottom: 15px !important;
+}
+
+.mb-8 {
+  margin-bottom: 8px;
+}
+
+.mt-0 {
+  margin-top: 0px;
+}
+.mt-2 {
+  margin-top: 2px !important;
+}
+.mt-5 {
+  margin-top: 5px !important;
+}
+
+.mt-10 {
+  margin-top: 10px !important;
+}
+
+.mt-15 {
+  margin-top: 15px !important;
+}
+
+.mr-5 {
+  margin-right: 5px !important;
+}
+
+.mr-8 {
+  margin-right: 8px !important;
+}
+
+.mr-10 {
+  margin-right: 10px !important;
+}
+
+.mr-20 {
+  margin-right: 20px !important;
+}
+
+.ml-0 {
+  margin-left: 0px;
+}
+
+.mx-0{
+  margin-left: 0px;
+  margin-right: 0px;
+  margin-bottom: 25px;
+}
+
+.ml-3 {
+  margin-left: 3px;
+}
+.ml-5 {
+  margin-left: 5px !important;
+}
+.ml-10 {
+  margin-left: 10px;
+}
+.ml-20 {
+  margin-left: 20px;
+}
+
+.ml-auto {
+  margin-left: auto !important;
+}
+
+.mb-0 {
+  margin-bottom: 0px !important;
+}
+
+.m-0 {
+  margin: 0px !important;
+}
+
+.text-black {
+  color: black;
+}
+
+.no-border {
+  border-width: 0 !important;
+  --border-width: 0 !important;
+}
+
+.error-msg {
+  color: #ff5757;
+  position: relative;
+  margin: 0;
+  font-size: 14px;
+  padding-top: 3px;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.d-flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.d-flex-top {
+  display: flex;
+  align-items: flex-start;
+}
+
+.d-flex-top-between {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.justify-content-start {
+  justify-content: start !important;
+  display: flex !important;
+}
+
+.justify-content-center {
+  justify-content: center !important;
+  display: flex !important;
+}
+
+
+.bg-transparent {
+  background: transparent !important;
+  --background: transparent !important;
+}
+
+.mandatory-btn {
+  position: absolute;
+  color: red;
+  font-size: 30px;
+  // top: 51px;
+  right: 5px;
+}
+
+.word-wrap-normal {
+  word-wrap: normal;
+}
+
+.cursor-pointer {
+  cursor: pointer !important;
+}
+
+.white-space-normal {
+  white-space: normal !important;
+}
+
+.white-space-nowrap {
+  white-space: nowrap !important;
+}
+
+.object-fit-cover {
+  object-fit: cover;
+}
+
+.p-inline {
+  padding-inline: 40px;
+}
+
+.loading-bay-modal {
+  padding: 5% 5% !important;
+  --background: transparent !important;
+}
+
+.back-primary {
+  background: var(--ion-color-primary);
+}
+
+.back-dark {
+  background: var(--ion-color-dark);
+}
+
+.alert-ctrl-field-err {
+  padding-top: 5px;
+  text-align: left;
+}
+
+.alert-ctrl-err-message {
+  color: red;
+  font-size: 12px;
+}
+
+.object-fit-cover {
+  object-fit: cover;
+}
+
+ion-card-header {
+  padding: 10px 15px;
+}
+
+.table-border {
+  tr {
+    border-bottom: 1px solid #80808021;
+
+    &:last-child {
+      border: none;
+    }
+
+    td,
+    th {
+      padding: 3px 0px;
+    }
+  }
+
+}
+
+.back-light {
+  background-color: #efefef;
+}
+
+ion-card-header+.card-content-ios {
+  padding: 0 10px;
+}
+
+.button-native {
+  height: 43px !important;
+}
+
+.custom-text-center {
+  font-size: 30px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.filter-ng-modal {
+  .ng-select-container {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .ng-input,
+  .ng-value-container {
+    padding-left: 0 !important;
+  }
+}
+
+.text-green {
+  background-color: var(--ion-color-primary);
+  color: white;
+}
+
+.to-plan {
+  background-color: #FFAE42;
+}
+
+.scheduled {
+  background-color: #2dd36f;
+}
+
+.ontheway {
+  background-color: #ED7014;
+}
+
+.in-progress {
+  background-color: #ffc409;
+}
+
+.completed {
+  background-color: #00815D;
+}
+
+.skipped {
+  background-color: #DE5166;
+}
+
+.Rescheduled {
+  background-color: #0D98BA;
+}
+
+.cancelled {
+  background-color: #eb445a;
+}
+
+.Nonscheduled {
+  background-color: #ff5349;
+}
+
+.inProgress {
+  background-color: #00815D;
+}
+
+.Deliverable {
+  background-color: #ffc409;
+}
+
+.Delivered {
+  background-color: #ED7014;
+}
+
+.cancelled {
+  background-color: #eb445a;
+}
+
+table {
+  td {
+    word-break: break-all;
+  }
+}
+
+.pickups {
+  border: 1px solid rgb(0 0 0 / 65%);
+}
+
+table {
+  th {
+    ion-text {
+      font-size: 14px !important;
+    }
+  }
+}

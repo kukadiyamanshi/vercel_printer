@@ -1,0 +1,57 @@
+ <ion-content>
+  <div class="form-section my-5 py-5">
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-4 offset-md-3 offset-lg-4">
+        <div class="logo-container">
+          <img src="assets/icons/delivery.png" class="  " alt="pod">
+          <p class="ion-no-margin fs-20 fw-600 ls-1">Truck Load/Unload App</p>
+          <div class="d-flex ion-justify-content-center mr-20">
+            <ion-text class="fs-18 fw-400">DEV</ion-text>
+          </div>
+        </div>
+         <ion-grid class="ion-no-padding my-3">
+          <form  #loginForm="ngForm" novalidate (ngSubmit)="onLogin(loginForm)" class="px-4">
+              <ion-label position="stacked">{{"LOGIN.LBL_USERID" | translate}}</ion-label>
+                <ion-item class="ion-no-padding">
+                  <ion-input [(ngModel)]="login.username" name="username"
+                type="text" #username="ngModel" required (keydown.enter)="onLogin(loginForm)">
+              </ion-input>
+                </ion-item>
+                <ion-text *ngIf="submitted && username.invalid">
+                  <p class="error-msg" *ngIf="username.invalid && username.errors.required">
+                    {{"ERROR_MSG.DRIVER_REQ" |translate}}
+                  </p>
+                </ion-text>
+            <div class="mt-2">
+              <ion-label position="stacked">{{"LOGIN.LBL_PASSWORD" | translate}}</ion-label>
+              <ion-item class="ion-no-padding">
+                <ion-input [(ngModel)]="login.password"
+                 type="password" name="password" #password="ngModel" required (keydown.enter)="onLogin(loginForm)"></ion-input>
+              </ion-item>
+            </div>
+            <ion-text *ngIf="submitted && password.invalid">
+              <p class="error-msg" *ngIf="password.invalid && password.errors.required">
+                {{"ERROR_MSG.PASSWORD_REQ" |translate}}
+              </p>
+            </ion-text>
+            <div class="pt-20">
+              <ion-button shape="round" expand="block" class="my-4" type="submit">{{'LOGIN.BTN_LOGIN'|translate }}
+              </ion-button>
+            </div>
+          </form>
+         </ion-grid>
+      </div>
+    </div>
+  </div>
+ </ion-content>
+ 
+ <ion-footer>
+   <ion-toolbar>
+     <div class="d-flex ion-justify-content-center">
+       <p class="ion-no-padding">
+         Copyright &copy; 2025-26, Powered by
+       </p>
+       <img class="mt-2 ml-5" src="assets/icons/tbs-logo.png" width="40px" height="20px" alt="">
+     </div>
+   </ion-toolbar>
+ </ion-footer>

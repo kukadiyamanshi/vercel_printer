@@ -1,0 +1,74 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <div class="d-flex">
+      <div class="d-flex ion-align-items-center"
+        (click)="onBack()">
+        <ion-icon class="fs-22" name="chevron-back-outline"></ion-icon>
+        <span class="fs-18">{{ 'COMMON.BACK' | translate}}</span>
+      </div>
+      <ion-title class="fs-16">{{'PICKUP.PRODUCT_SCAN'| translate}}</ion-title>
+    </div>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+
+  <!-- <div class="scanner-wrapper">
+    <div class="scanner-container">
+      <div class="camera-container" *ngIf="isScanning">
+        <div class="camera-card">
+          <video id="reader" autoplay playsinline></video>
+        </div>
+      </div>
+      <div>
+        <ion-button class="my-10" (click)="scanProduct()">
+          Scan Barcode
+        </ion-button>
+      </div>
+      <ion-button class="my-10" *ngIf="!isScanning" (click)="startScan()">
+        <ion-icon name="scan-outline" class="mr-2"></ion-icon>
+        Click here to scan barcode
+      </ion-button>
+    </div>
+  </div> -->
+
+  <div class="form-section my-3">
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-4 offset-md-3 offset-lg-4">
+        <div class="auth-logo app-heading-logo text-center">
+          <img src="./../../../assets/images/EX_logo.png" alt="">
+        </div>
+        <div class="ion-no-padding scanner-container my-5">
+          <div class="camera-container" *ngIf="isScanning">
+            <div class="camera-card">
+              <video id="reader" autoplay playsinline></video>
+            </div>
+          </div>
+          <!-- <ion-button class="my-5" *ngIf="!isScanning" (click)="startScan()">
+            <ion-icon name="scan-outline" class="mr-2"></ion-icon>
+            Click here to scan the document</ion-button> -->
+        </div>
+        <!-- <div class="ion-justify-content-center d-flex">
+          <ion-text>------------------</ion-text>
+          <ion-text class="px-2"> OR </ion-text>
+          <ion-text>------------------</ion-text>
+        </div> -->
+        <!-- <ion-grid class="ion-no-padding my-3 px-5">
+          <ion-label position="stacked">UPC Code</ion-label>
+          <ion-item class="ion-no-padding" [class.ion-invalid]="showError && !isValidUPC(UPC)">
+            <ion-input placeholder="Enter Delivery Number" name="username" type="text" [(ngModel)]="UPC" required
+              maxlength="12" inputmode="numeric"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="showError && !isValidUPC(UPC)">
+            <p class="ion-padding-start">Please Enter Valid UPC code</p>
+          </ion-text>
+
+          <ion-button shape="round" expand="block" class="my-4" type="submit" (click)="scanProduct()"
+            [disabled]="!isValidUPC(UPC)">
+            Continue
+          </ion-button>
+
+        </ion-grid> -->
+      </div>
+    </div>
+  </div>
+</ion-content>

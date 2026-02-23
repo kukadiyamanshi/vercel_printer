@@ -1,0 +1,668 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <div class="d-flex">
+      <div class="d-flex ion-align-items-center" (click)="onBack('/pickup')">
+        <ion-icon class="fs-22" name="chevron-back-outline"></ion-icon>
+        <span class="fs-18">{{ 'COMMON.BACK' | translate}}</span>
+      </div>
+      <ion-title *ngIf="userDetail">{{(userDetail.Loading_Supervisor == 2 ? 'DASHBOARD.PICKING_VERIFICATION' :
+        userDetail.Picker
+        == 2 ? 'DASHBOARD.TO_PICK' : userDetail.Security == 2 ? 'DASHBOARD.LOADING_VERIFICATION' : '') |
+        translate}}</ion-title>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="tertiary" *ngIf="userDetail">
+  <!-- header part -->
+  <div *ngIf="userDetail.Picker == 2" class="fixed-header-strict">
+    <ion-card class="pickups" [ngClass]="{'mt-2':userDetail.Security == 2}">
+      <ion-card-content class="p-10">
+        <ion-row class="ion-align-items-center ion-justify-content-between ion-wrap manage-667-screen-size">
+          <ion-col size="4" size-md="4" size-lg="4" class="p-0 d-flex ion-align-items-center">
+            <div class="w-100">
+              <table class="table table-borderless font-weight-bold fs-14 fw-400 mb-0 w-100">
+                <tr>
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.TRIP' | translate }}</ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{ lvsNumber }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="userDetail.Security == 2">
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'LOADS.SITE' | translate}}</ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{ tripDetailComment.Site }} - {{
+                          tripDetailComment.Site_Description }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <!-- <tr *ngIf="userDetail.Security == 2">
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'LOADS.LVS_NUMBER' | translate}}</ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{ tripDetailComment.LVS_No }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr> -->
+                <tr *ngIf="userDetail.Security == 2">
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'LOADS.ROUTE_NUMBER' | translate}}</ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{ tripDetailComment.Route_Number }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="userDetail.Security == 2">
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'LOADS.ROUTE_DATE' |translate }}</ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{utilService.formatDate(tripDetailComment.Date) }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="userDetail.Security == 2">
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'LOADS.VEHICLE' | translate}}</ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{ tripDetailComment.Vehicle }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="userDetail.Security == 2">
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'LOADS.DRIVER' |translate}}</ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{ tripDetailComment.Driver_ID }} - {{
+                          tripDetailComment.Driver_Name }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="userDetail.Security == 2">
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'LOADS.STATUS' |translate}}</ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{ tripDetailComment.Status }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="userDetail.Picker == 2">
+                  <th width="100px" class="justify-content-start mt-5">
+                    <ion-text color="primary">{{ 'PICKUP.STAGE_LOCATION' | translate }}</ion-text>
+                  </th>
+                  <td>
+                    <div class="d-flex">
+                      <div class="mt-5">:</div>
+                      <div>
+                        <div *ngIf="!!uniqueStageLoc && uniqueStageLoc.trim() !== ''"
+                          class="ml-3 text-black fw-500 mt-5">
+                          {{ uniqueStageLoc }}
+                        </div>
+                        <div class="ml-3" *ngIf="stageLocationList">
+                          <ng-container *ngIf="!uniqueStageLoc || uniqueStageLoc.trim() === ''">
+                            <ng-select placeholder="Select stage location" [clearable]="true"
+                              [items]="stageLocationList" bindLabel="Stage_Location" [(ngModel)]="stageLocation"
+                              [appendTo]="'body'" (change)="onStageLocationChange($event)">
+                            </ng-select>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </ion-col>
+          <ion-col size="4" size-md="4" size-lg="4" class="p-0 d-flex ion-align-items-center">
+            <div class="w-70">
+              <table class="table table-borderless font-weight-bold fw-400 mb-0 w-100">
+                <tr>
+                  <th class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.TOTAL_NUMBER_OF_LINE' | translate }}</ion-text>
+                  </th>
+                  <td>
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div class="mx-2">:</div>
+                        <div class="ml-3 text-black fw-500">{{ pickerValue.Total_No_lines }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.NUMBER_OF_PICKED_LINES' | translate }}</ion-text>
+                  </th>
+                  <td>
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div class="mx-2">:</div>
+                        <div class="ml-3 text-black fw-500">{{ pickerValue.Total_Picked_lines }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </ion-col>
+          <ion-col size="4" size-md="4" size-lg="4"
+            class="p-0 d-flex ion-wrap ion-justify-content-end mt-3 mt-md-0 last-button-ion-col"
+            [ngClass]="{'ion-justify-content-start':userDetail.Picker == 2}">
+            <div class="d-flex ion-align-items-center ion-justify-content-center mb-2 mr-2"
+              *ngIf="userDetail.Picker == 2">
+              <ion-button class="btn-sm p-0 h-35 mt-3" (click)="tripDrop()"
+                [disabled]="!pickButtonDisabled || ( !stageLocation && !uniqueStageLoc)">
+                {{ 'PICKUP.DROP' | translate }}
+              </ion-button>
+            </div>
+            <div class="d-flex ion-align-items-center ion-justify-content-center mb-2 mr-2"
+              *ngIf="userDetail.Picker == 2">
+              <ion-button class="btn-sm p-0 h-35 mt-3" (click)="tripStopPick()"
+                [disabled]="!pickButtonDisabled ||  ( !stageLocation && !uniqueStageLoc)">
+                {{ 'PICKUP.STOP_PICK' | translate }}
+              </ion-button>
+            </div>
+            <!-- <div class="d-flex ion-align-items-center ion-justify-content-center mr-2" (click)="tripNotAuthorize()"
+              *ngIf="userDetail.Security == 2">
+              <ion-button class="btn-sm p-0 h-35">
+                {{ 'PICKUP.AUTHORIZE' | translate }}
+              </ion-button>
+            </div> -->
+            <div class="d-flex ion-align-items-center ion-justify-content-center" *ngIf="userDetail.Security != 2"
+              [ngClass]="{'mb-2':userDetail.Picker == 2}">
+              <ion-button class="btn-sm p-0 h-35" [ngClass]="{'mt-3':userDetail.Picker == 2}" (click)="tripFinalize()">
+                {{ 'PICKUP.FINALIZE' | translate }}
+              </ion-button>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+    </ion-card>
+  </div>
+  <div *ngIf="userDetail.Loading_Supervisor == 2">
+    <ion-card class="pickups">
+      <ion-card-content class="p-10">
+        <ion-row class="ion-align-items-center ion-justify-content-between ion-wrap manage-667-screen-size">
+          <ion-col size="3" size-md="3" size-lg="3" class="p-0 d-flex ion-align-items-center">
+            <div class="w-100">
+              <table class="table table-borderless font-weight-bold fw-400 mb-0 w-100">
+                <tr>
+                  <th class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.TRIP' | translate }}</ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div class="mx-2">:</div>
+                        <div class="ml-3 text-black fw-500">{{ lvsNumber }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th class="justify-content-start">
+                    <ion-text color="primary">{{ 'COMMON.PICKER' | translate }}</ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div class="mx-2">:</div>
+                        <div class="ml-3 text-black fw-500">{{ tripDetailComment.Picker_User_Name }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </ion-col>
+          <ion-col size="3" size-md="3" size-lg="3" class="p-0 d-flex ion-align-items-center">
+            <div class="w-70">
+              <table class="table table-borderless font-weight-bold fw-400 mb-0 w-100">
+                <tr>
+                  <th class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.TOTAL_NUMBER_OF_LINE' | translate }}</ion-text>
+                  </th>
+                  <td>
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div class="mx-2">:</div>
+                        <div class="ml-3 text-black fw-500">{{ tripDetailComment.Total_No_lines }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.NUMBER_OF_COUNTED_LINES' | translate }}</ion-text>
+                  </th>
+                  <td>
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div class="mx-2">:</div>
+                        <div class="ml-3 text-black fw-500">{{ tripDetailComment.Supervisor_Picked_Lines }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </ion-col>
+          <ion-col size="3" size-md="3" size-lg="3" class="p-0 d-flex ion-align-items-center">
+            <div class="w-70">
+              <table class="table table-borderless font-weight-bold fw-400 mb-0 w-100">
+                <tr>
+                  <th class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.STAGE_LOCATION' | translate }}</ion-text>
+                  </th>
+                  <td>
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div class="mx-2">:</div>
+                        <div class="ml-3 text-black fw-500">{{ tripDetailComment.Stage_Location }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </ion-col>
+          <ion-col size="2" size-md="2" size-lg="2"
+            class="p-0 d-flex ion-wrap ion-justify-content-end mt-3 mt-md-0 last-button-ion-col">
+            <div class="w-100">
+              <table class="table table-borderless font-weight-bold fw-400 mb-0 w-100">
+                <div class="d-flex ion-align-items-center ion-justify-content-center">
+                  <ion-button class="btn-sm p-0 h-35" (click)="tripFinalize()">
+                    {{ 'PICKUP.FINALIZE' | translate }}
+                  </ion-button>
+                </div>
+              </table>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+    </ion-card>
+  </div>
+  <div *ngIf="userDetail.Security == 2">
+    <ion-card class="pickups">
+      <ion-card-content class="p-10">
+        <ion-row class="ion-align-items-center ion-justify-content-between ion-wrap manage-667-screen-size">
+          <ion-col size="6" size-md="6" size-lg="9" class="p-0 d-flex ion-align-items-center">
+            <div class="w-100">
+              <table class="table table-borderless font-weight-bold fs-14 fw-400 mb-0 w-100">
+                <tr>
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.TRIP' | translate }}</ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{ lvsNumber }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'COMMON.DRIVER' | translate }}</ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{ tripDetailComment.Driver_Name }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'COMMON.VEHICLE' | translate }}</ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{ tripDetailComment.Vehicle }}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </ion-col>
+          <ion-col size="6" size-md="6" size-lg="3"
+            class="p-0 d-flex ion-wrap ion-justify-content-end mt-3 mt-md-0 last-button-ion-col">
+            <div class="d-flex ion-align-items-center ion-justify-content-center mr-2">
+              <ion-button class="btn-sm p-0 h-35" (click)="tripSecAuthorize()">
+                {{ 'PICKUP.AUTHORIZE' | translate }}
+              </ion-button>
+            </div>
+            <div class="d-flex ion-align-items-center ion-justify-content-center mr-2">
+              <ion-button class="btn-sm p-0 h-35" color="danger" (click)="tripNotAuthorize()">
+                {{ 'PICKUP.NOT_AUTHORIZE' | translate }}
+              </ion-button>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- content part -->
+  <div *ngIf="userDetail.Picker == 2">
+    <div *ngFor="let item of lvsDetail">
+      <ion-card class="pickups">
+        <ion-card-content class="p-10">
+          <ion-row class="d-flex ion-align-items-center ion-justify-content-start">
+            <ion-col size="9" size-lg="8" class="p-0">
+              <table class="table table-borderless font-weight-bold fs-14 fw-400 mb-0">
+                <tr *ngIf="userDetail.Picker == 2">
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.LOCATION' | translate}} </ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative;">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{item.Location}}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.PRODUCT' | translate}} </ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative;">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{item.Product || item.product }} -
+                          {{item.Product_description}}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.LOT_NO' | translate}} </ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative;">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{item.Lotnumber}}</div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.EXPIRY' | translate}} </ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative;">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{utilService.formatDate(item.Expiry_Date ||
+                          item.Expiry_date) }}
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="userDetail.Picker == 2">
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.PER_PALLETS' | translate}} </ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative;">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{item.Per_Pallet}}
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="userDetail.Picker == 2">
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.PAL/CASES' |translate }} </ion-text>
+                  </th>
+                  <td class="w-100">
+                    <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative;">
+                      <div class="d-flex">
+                        <div>:</div>
+                        <div class="ml-3 text-black fw-500">{{item.Exp_Pallet}}/{{item.Exp_CASES || item.Exp_Cases}}
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="userDetail.Loading_Supervisor == 2">
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.COUNTS' |translate }} </ion-text>
+                  </th>
+                  <td>
+                    <div class="d-flex">
+                      <div>:</div>
+                      <div class="ml-3 text-black fw-500">{{item.Counts_PAL}} PAL</div>
+                      <div class="ml-20 text-black fw-500">{{item.Counts_CS}} CS</div>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="userDetail.Security == 2">
+                  <th width="100px" class="justify-content-start">
+                    <ion-text color="primary">{{ 'PICKUP.COUNTS' |translate }} </ion-text>
+                  </th>
+                  <td>
+                    <div class="d-flex">
+                      <div>:</div>
+                      <div class="ml-3 text-black fw-500">{{item.Counts_PAL}} PAL</div>
+                      <div class="ml-20 text-black fw-500">{{item.Counts_CS}} CS</div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </ion-col>
+            <ion-col size="3" size-lg="2" class="p-0">
+              <div class="d-flex ion-align-items-center ion-justify-content-center">
+                <ion-button class="btn-sm ion-justify-content-center" (click)="goToDetail(item)"
+                  *ngIf="userDetail.Loading_Supervisor == 2 || userDetail.Picker == 2">{{'PICKUP.PICK' |
+                  translate}}</ion-button>
+              </div>
+              <div class="d-flex ion-align-items-center ion-justify-content-center fs-14 fw-400 mt-10"
+                *ngIf="userDetail.Picker == 2">
+                <ion-text color="primary" class="mr-5">{{ 'PICKUP.PENDING' | translate}}</ion-text> :
+                <ion-text class="ml-5">{{item.Pending_Pallets}}/{{item.Pending_cases}}</ion-text>
+              </div>
+            </ion-col>
+            <ion-col size="12" size-lg="2"
+              class="d-flex ion-align-items-center ion-justify-content-start  fs-14 fw-400 mb-4">
+              <ion-checkbox [checked]="item.Picker_Flag == 2"
+                class="non-interactive-checkbox  ion-align-items-center d-flex"></ion-checkbox>
+              <ion-label class="ml-2" [ngClass]="{
+    'text-red': item.Picker_Flag === 0 || item.Picker_Flag === 1,
+    'text-warning': (item.Pending_Pallets > 0 || item.Pending_cases > 0) && !(item.Picker_Flag === 0 || item.Picker_Flag === 1)
+  }">
+                {{
+                (item.Picker_Flag === 0 || item.Picker_Flag === 1)
+                ? ('COMMON.NOT_PICK' | translate)
+                : (item.Pending_Pallets > 0 || item.Pending_cases > 0)
+                ? ('COMMON.PARTIAL_PICKED' | translate)
+                : ('COMMON.PICKED' | translate)
+                }}
+              </ion-label>
+
+            </ion-col>
+          </ion-row>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+  <div *ngIf="userDetail.Loading_Supervisor == 2">
+    <ion-card class="pickups">
+      <ion-card-content class="responsive-table-wrapper">
+        <div class="table-responsive">
+          <table class="supervise-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <!-- <th>Location</th> -->
+                <th>Lot No</th>
+                <th>Expiry Date</th>
+                <th>Allocated Qty</th>
+                <th>Picked Qty</th>
+                <th>Pallets</th>
+                <th>Cases</th>
+                <th>UOM</th>
+                <th>Match</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of lvsDetail; let i = index">
+                <td>{{item.product}} - {{item.Product_description}}</td>
+                <!-- <td>{{item.Location}}</td> -->
+                <td>{{item.Lotnumber == " " ? "-" :item.Lotnumber }}</td>
+                <td>{{utilService.formatDate(item.Expiry_Date ||
+                  item.Expiry_date) }}</td>
+                <td>{{item.Allocated_qty}}</td>
+                <td class="picked-qty-cell">
+                  <p class="pick-qty-wrapper">
+                    <span>
+                      {{item.Picker_picked_Pallets}}
+                    </span>
+                    <span class="ml-2">
+                      {{item.Picker_picked_Cases}}
+                    </span>
+                  </p>
+                </td>
+                <td>
+                  <div class="picked-qty-cell">
+                    <ion-input type="number" #palInput (wheel)="$event.preventDefault()" (keydown)="blockArrows($event)"
+                      (ionFocus)="storeOldValue(item, 'Counts_PAL')" (ionBlur)="enableEdit($event,item,1,i)"
+                      [value]="getCountsPalDisplayValue(item)" class="input-cell"></ion-input>
+                  </div>
+                </td>
+                <td>
+                  <div class="picked-qty-cell">
+                    <ion-input type="number" #csInput (wheel)="$event.preventDefault()" (keydown)="blockArrows($event)"
+                      (ionFocus)="storeOldValue(item, 'Counts_CS')" (ionBlur)="enableEdit($event,item,2,i)"
+                      [value]="getCountsCSDisplayValue(item)" class="input-cell"></ion-input>
+                  </div>
+                </td>
+                <td>{{item.UOM}}</td>
+                <td *ngIf="item.Match_Status == 'True'"><img src="../../../assets/icons/checkmark.svg"
+                    class="custom-icon"></td>
+                <td *ngIf="item.Match_Status == 'False'"><img src="../../../assets/icons/close.svg" class="custom-icon">
+                </td>
+                <td>
+                  <ion-button size="small" (click)="scanItem(item)">
+                    Scan
+                  </ion-button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+  <div *ngIf="userDetail.Security == 2">
+    <ion-card class="pickups">
+      <ion-card-content class="responsive-table-wrapper">
+        <div class="table-responsive">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th></th>
+                <th></th>
+                <th></th>
+                <th></th>
+                <th>Pallets</th>
+                <th>Cases</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of lvsDetail; let i = index">
+                <td>{{item.product}} - {{item.Product_description}}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>
+                  <ion-input type="number" (wheel)="$event.preventDefault()" (keydown)="blockArrows($event)"
+                    [(ngModel)]="item.Counts_PAL" [readonly]="!item.editable"
+                    class="input-cell background-gray"></ion-input>
+                </td>
+                <td>
+                  <ion-input type="number" (wheel)="$event.preventDefault()" (keydown)="blockArrows($event)"
+                    [(ngModel)]="item.Counts_CS" [readonly]="!item.editable"
+                    class="input-cell background-gray"></ion-input>
+                </td>
+              </tr>
+              <tr class="totals-row">
+                <td><strong>Totals</strong></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>
+                  <ion-input class="input-cell" readonly [value]="getTotalPallets()"></ion-input>
+                </td>
+                <td>
+                  <ion-input class="input-cell" readonly [value]="getTotalCases()"></ion-input>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

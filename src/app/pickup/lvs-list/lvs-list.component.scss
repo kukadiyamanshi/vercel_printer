@@ -1,0 +1,173 @@
+.ng-select1 {
+  .ng-select.ng-select-single .ng-select-container {
+    height: 24px !important;
+    width: 177px !important;
+    border: 1px solid black;
+  }
+}
+
+@media (max-width: 668px) {
+  .manage-667-screen-size {
+    display: flex !important;
+    align-items: flex-start !important;
+    flex-direction: column !important;
+
+    ion-col {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    .last-button-ion-col {
+      justify-content: start !important;
+    }
+  }
+}
+
+.responsive-table-wrapper {
+  padding: 0;
+  overflow-x: auto;
+  background-color: white;
+  color: black;
+
+  .table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .responsive-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+
+    th,
+    td {
+      padding: 8px 12px;
+      white-space: nowrap;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #f8f8f8;
+      font-weight: 600;
+    }
+
+    .input-cell {
+      max-width: 90px;
+      border: 1px solid #777676;
+      border-radius: 6px;
+      --padding-top: 4px !important;
+      --padding-bottom: 4px !important;
+      --padding-start: 6px !important;
+      --padding-end: 6px !important;
+    }
+
+    .background-gray {
+      background-color: #f1f1f1;
+    }
+
+  }
+
+  .supervise-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+
+    th,
+    td {
+      padding: 8px 12px;
+      white-space: nowrap;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #f8f8f8;
+      font-weight: 600;
+    }
+
+    tr td:first-child {
+      width: 120px;
+      text-align: left;
+    }
+
+    .picked-qty-cell {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .input-cell {
+      max-width: 90px;
+      border: 1px solid #777676;
+      border-radius: 6px;
+      --padding-top: 4px !important;
+      --padding-bottom: 4px !important;
+      --padding-start: 6px !important;
+      --padding-end: 6px !important;
+    }
+
+    .pick-qty-wrapper {
+      background: #d9d9d9;
+      padding: 2px 5px;
+      border: 1px solid;
+      font-size: 16px;
+      width: 125px;
+      margin-top: 5px;
+    }
+  }
+}
+
+
+::ng-deep ion-input input::-webkit-outer-spin-button,
+::ng-deep ion-input input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+::ng-deep ion-input input[type="number"] {
+  -moz-appearance: textfield;
+  /* Firefox */
+}
+
+.totals-row {
+  font-weight: bold;
+  background-color: #f1f1f1;
+}
+
+.total-cell {
+  background-color: #e0e0e0;
+  font-weight: bold;
+  text-align: center;
+}
+
+ion-checkbox {
+  --size: 20px;
+  --checkbox-background-checked: var(--ion-color-primary);
+}
+
+ion-checkbox::part(container) {
+  border-radius: 6px;
+  border: 2px solid var(--ion-color-primary);
+}
+
+.non-interactive-checkbox {
+  pointer-events: none; // prevents clicks
+}
+
+.custom-icon {
+  height: 35px;
+  width: 35px;
+}
+
+.text-red {
+  color: #FF474C !important;
+}
+
+.fixed-header-strict {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+

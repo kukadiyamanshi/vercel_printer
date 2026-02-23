@@ -1,0 +1,132 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <div class="d-flex">
+      <div class="d-flex ion-align-items-center" (click)="onBack('/dashboard')">
+        <ion-icon class="fs-22" name="chevron-back-outline"></ion-icon>
+        <span class="fs-18">{{ 'COMMON.BACK' | translate}}</span>
+      </div>
+      <ion-title>{{ 'DASHBOARD.SELECT_LVS_LIST' | translate}}</ion-title>
+    </div>
+  </ion-toolbar>
+</ion-header>
+<ion-content color="tertiary">
+  <div>
+    <ion-searchbar [(ngModel)]="searchTerm" show-cancel-button="focus" placeholder="Search Here.." class="pb-0" (ionInput)="filterList($event)">
+    </ion-searchbar>
+  </div>
+  <div>
+     <ion-text class="custom-text-center" *ngIf="!isLoading && filteredTripList && filteredTripList.length <= 0">
+      {{'COMMON.NO_DATA_FOUND'|translate}}
+    </ion-text> 
+  </div>
+
+  <div *ngFor="let item of filteredTripList">
+    <ion-card class="pickups" (click)="onBack('/pickup/lvs-list',item)">
+      <ion-card-content class="p-10">
+        <ion-row>
+          <ion-col size="12" class="p-0">
+            <table class="table table-borderless font-weight-bold fs-14 fw-400 mb-0">
+              <tr>
+                <th width="130px" class="justify-content-start">
+                  <ion-text color="primary">{{ 'LOADS.SITE' | translate}} </ion-text>
+                </th>
+                <td class="w-100">
+                  <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative;">
+                    <div class="d-flex">
+                      <div>:</div>
+                      <div class="ml-3 text-black fw-500">{{item.Site}} - {{item.Site_Description}}</div>
+                    </div>
+                    <div class="d-flex arrow" (click)="onBack('/pickup/lvs-list',item)">
+                      <ion-icon class="fs-24" name="chevron-forward"></ion-icon>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th width="130px" class="justify-content-start">
+                  <ion-text color="primary">{{ 'LOADS.LVS_NUMBER' | translate}} </ion-text>
+                </th>
+                <td>
+                  <div class="d-flex">
+                    <div>:</div>
+                    <div class="ml-3 text-black fw-500">{{item.LVS_No}}</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th width="130px" class="justify-content-start">
+                  <ion-text color="primary">{{ 'LOADS.ROUTE_NUMBER' | translate}} </ion-text>
+                </th>
+                <td>
+                  <div class="d-flex">
+                    <div>:</div>
+                    <div class="ml-3 text-black fw-500">{{item.Route_Number}}</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th width="130px" class="justify-content-start">
+                  <ion-text color="primary">{{ 'LOADS.ROUTE_DATE' |translate }} </ion-text>
+                </th>
+                <td>
+                  <div class="d-flex">
+                    <div>:</div>
+                    <div class="ml-3 text-black fw-500">{{utilService.formatDate(item.Date)}}</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th width="130px" class="justify-content-start">
+                  <ion-text color="primary">{{ 'LOADS.VEHICLE' | translate}} </ion-text>
+                </th>
+                <td>
+                  <div class="d-flex">
+                    <div>:</div>
+                    <div class="ml-3 text-black fw-500">{{item.Vehicle}} - {{item.Vec_DESC}}</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th width="130px" class="justify-content-start">
+                  <ion-text color="primary">{{ 'LOADS.DRIVER' |translate}} </ion-text>
+                </th>
+                <td>
+                  <div class="d-flex">
+                    <div>:</div>
+                    <div class="ml-3 text-black fw-500">{{item.Route_Driver_ID || item.Driver_ID}} - {{item.Route_Driver_Name || item.Driver_Name}}</div>
+                  </div>
+                </td>
+              </tr>
+              <!-- <tr>
+                <th width="130px" class="justify-content-start">
+                  <ion-text color="primary">{{ 'LOADS.STAGING_AERA' |translate}} </ion-text>
+                </th>
+                <td>
+                  <div class="d-flex">
+                    <div>:</div>
+                    <div class="ml-3 text-black fw-500">{{item.Stage_Location}}</div>
+                  </div>
+                </td>
+              </tr> -->
+              <tr>
+                <th width="130px" class="justify-content-start">
+                  <ion-text color="primary">{{ 'LOADS.STATUS' |translate}} </ion-text>
+                </th>
+                <td>
+                  <div class="d-flex">
+                    <div>:</div>
+                    <div class="ml-3">
+                      <ion-text class="mr-5 fw-500" color="danger">
+                        {{item.Status}}
+                      </ion-text>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

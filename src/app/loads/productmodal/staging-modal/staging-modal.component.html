@@ -1,0 +1,15 @@
+<ion-header>
+  <ion-toolbar >
+    <ion-title>Location</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-list *ngIf="options && options.length > 0">
+    <ion-item *ngFor="let option of options" class="ion-text-center" (click)="selectOption(option.Stage_Location)">
+      {{ option.Stage_Location }}
+    </ion-item>
+  </ion-list>
+  <ion-text *ngIf="!options || options.length === 0">
+    No options available.
+  </ion-text>
+</ion-content>

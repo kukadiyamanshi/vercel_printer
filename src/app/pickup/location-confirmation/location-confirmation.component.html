@@ -1,0 +1,141 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <div class="d-flex">
+      <div class="d-flex ion-align-items-center"
+        (click)="onBack('/pickup/lvs-list',{queryParams:{route_number:routeNumber,lvs_number:lvsNumber}})">
+        <ion-icon class="fs-22" name="chevron-back-outline"></ion-icon>
+        <span class="fs-18">{{ 'COMMON.BACK' | translate}}</span>
+      </div>
+      <ion-title class="fs-16" *ngIf="userDetail">{{ 'PICKUP.PRODUCT' | translate}} - {{(userDetail.Loading_Supervisor
+        == 2 ?
+        'PICKUP.LOT_SELECTION' : userDetail.Picker == 2 ? 'PICKUP.LOCATION_CONFIRMATION' : userDetail.Security == 2 ?
+        'PICKUP.LOT_SELECTION' : '') | translate}}</ion-title>
+    </div>
+  </ion-toolbar>
+</ion-header>
+<ion-content color="tertiary">
+  <ion-card class="pickups" *ngIf="userDetail">
+    <ion-card-header color="primary">
+      <ion-row>
+        <ion-col size="12" class="p-0">
+          <table class="table table-borderless font-weight-bold fs-14 fw-400 mb-0 text-white">
+            <tr>
+              <th width="90px" class="justify-content-start">
+                <ion-text>{{ 'PICKUP.LOCATION' | translate}} </ion-text>
+              </th>
+              <td class="w-100">
+                <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative;">
+                  <div class="d-flex">
+                    <div class="text-white">:</div>
+                    <div class="ml-3 fw-500">{{tripDetail.Location}}</div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th width="90px" class="justify-content-start">
+                <ion-text>{{ 'PICKUP.PRODUCT' | translate}} </ion-text>
+              </th>
+              <td class="w-100">
+                <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative;">
+                  <div class="d-flex">
+                    <div class="text-white">:</div>
+                    <div class="ml-3 fw-500">{{tripDetail.Product || tripDetail.product }} -
+                      {{tripDetail.Product_description}}</div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th width="90px" class="justify-content-start">
+                <ion-text>{{ 'PICKUP.LOT_NUMBER' | translate}} </ion-text>
+              </th>
+              <td class="w-100">
+                <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative;">
+                  <div class="d-flex">
+                    <div class="text-white">:</div>
+                    <div class="ml-3 fw-500">{{tripDetail.Lotnumber}}</div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th width="90px" class="justify-content-start">
+                <ion-text>{{ 'PICKUP.EXPIRY' | translate}} </ion-text>
+              </th>
+              <td class="w-100">
+                <div class="d-flex ion-align-items-center ion-justify-content-between" style="position: relative;">
+                  <div class="d-flex">
+                    <div class="text-white">:</div>
+                    <div class="ml-3 fw-500">{{utilService.formatDate(tripDetail.Expiry_Date ||
+                      tripDetail.Expiry_date) }}</div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </ion-col>
+      </ion-row>
+    </ion-card-header>
+    <ion-card-content class="p-10">
+      <ion-row class="ion-align-items-center d-flex">
+        <ion-col size="10" class="p-0">
+          <table class="table table-borderless font-weight-bold fs-14 fw-400 mb-0">
+            <tr *ngIf="userDetail.Picker == 2">
+              <th width="90px">
+                <ion-text class="mt-5 d-flex">{{ 'PICKUP.LOCATION' | translate}} </ion-text>
+              </th>
+              <td>
+                <div class="d-flex">
+                  <div class="mt-5">:</div>
+                  <div class="ml-3 d-flex">
+                    <div class="ng-select1">
+                      <input type="text" class="w-100 p-5" [(ngModel)]="location">
+                      <div class="text-danger fs-12 mt-1" *ngIf="isInvalidCode('location')">
+                        {{ 'PICKUP.LOCATION_VALIDATION_CASES' | translate }}
+                      </div>
+                    </div>
+                    <div style="margin-top: -6px;">
+                      <ion-button class="btn-sm" (click)="handleScan('location')">{{ 'PICKUP.SCAN' | translate
+                        }}</ion-button>
+                    </div>
+                  </div>
+                </div>
+
+              </td>
+            </tr>
+            <tr>
+              <th width="90px">
+                <ion-text class="mt-5 d-flex">{{ 'PICKUP.PRODUCT' | translate}} </ion-text>
+              </th>
+              <td>
+                <div class="d-flex">
+                  <div class="mt-5">:</div>
+                  <div class="d-flex">
+                    <div class="ml-3 fw-500">
+                      <input type="text" class="w-100 p-5" [(ngModel)]="product">
+                      <div class="text-danger fs-12 mt-1" *ngIf="isInvalidCode('product')">
+                        {{ 'PICKUP.PRODUCT_VALIDATION_CASES' | translate }}
+                      </div>
+                    </div>
+                    <div style="margin-top: -6px;">
+                      <ion-button class="btn-sm" (click)="handleScan('product')">{{ 'PICKUP.SCAN' | translate
+                        }}</ion-button>
+                    </div>
+                  </div>
+                </div>
+
+              </td>
+            </tr>
+          </table>
+        </ion-col>
+        <ion-col size="12" size-md="2"
+          class="d-flex ion-wrap ion-justify-content-center ion-justify-content-md-end mt-3 mt-md-0">
+          <ion-button class="btn-sm" (click)="onConfirm()">{{
+            'PICKUP.CONFIRM' | translate }}</ion-button>
+        </ion-col>
+        <!-- [disabled]="userDetail.Picker == 2 ? !(location === tripDetail.Location) || !(product === (tripDetail.Product || tripDetail.product)) :!(product === (tripDetail.Product || tripDetail.product))" -->
+      </ion-row>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

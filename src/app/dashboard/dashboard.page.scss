@@ -1,0 +1,39 @@
+.dashboard-avatar {
+  height: 77px;
+  width: 77px;
+  // margin-top: 23px;
+  // margin-left: 20px;
+}
+
+.btn-hover {
+  width: 100%;
+  border-radius: 8px;
+  background: white;
+  color: black;
+  margin: 2px;
+  padding: 16px;
+  text-align: center;
+}
+
+.custom-pickup {
+  height: auto;
+  width: auto;
+  max-width: 60px;
+  display: block;
+  margin: 0 auto;
+}
+
+.card-content-ios {
+  padding-bottom: 20px;
+}
+
+@media screen and (max-width:340px) {
+
+  .btn-load {
+    padding: 30px 45px;
+  }
+
+  .btn-hover {
+    padding: 30px 40px;
+  }
+}
